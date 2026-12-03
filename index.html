@@ -30,7 +30,14 @@ header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.97);backdr
 .c-tree{color:#16a34a}
 .c-infotech{color:#000000}
 .navlinks{display:flex;align-items:center;gap:19px;font-size:12px;font-weight:800;color:#45516d}
-.navlinks a:hover,.navlinks a.active{color:var(--blue)}
+.navlinks a:hover,.navlinks a.active,.nav-trigger:hover{color:var(--blue)}
+.nav-item{position:relative;display:flex;align-items:center}
+.nav-trigger{display:inline-flex;align-items:center;gap:5px;background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:8px 0}
+.submenu{display:none;position:absolute;top:100%;left:0;min-width:245px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px;box-shadow:var(--shadow);flex-direction:column;gap:2px;z-index:120}
+.submenu a{display:block;padding:8px 11px;border-radius:8px;font-size:12px;font-weight:700;color:var(--ink)}
+.submenu a:hover{background:var(--pale);color:var(--blue)}
+.has-sub.open .submenu{display:flex}
+@media(min-width:761px){.has-sub:hover .submenu,.has-sub:focus-within .submenu{display:flex}}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 19px;border-radius:10px;font-size:13px;font-weight:800;border:0;cursor:pointer;transition:.2s}
 .btn-primary{background:linear-gradient(100deg,var(--blue),#6548e9);color:#fff;box-shadow:0 9px 22px #365cf536}
 .btn-primary:hover{transform:translateY(-2px);box-shadow:0 13px 26px #365cf54c}
@@ -151,7 +158,7 @@ footer a:hover{color:#68e4ed}
 .copyright{border-top:1px solid #ffffff20;padding-top:16px;text-align:center;color:#9eacce;font-size:11px}
 .whatsapp{position:fixed;right:20px;bottom:20px;z-index:80;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:#20c66b;color:#fff;font-size:25px;box-shadow:0 9px 24px #0003}
 @media(max-width:1000px){.navlinks{gap:11px;font-size:11px}.nav>.btn{display:none}.course-grid{grid-template-columns:repeat(2,1fr)}.feature-grid{grid-template-columns:repeat(2,1fr)}.footer-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:760px){.menu{display:block}.navlinks{display:none;position:absolute;top:78px;left:0;right:0;background:#fff;padding:18px 4%;border-bottom:1px solid var(--line);align-items:flex-start;flex-direction:column;gap:13px}.navlinks.show{display:flex}.hero{padding:65px 0}.hero-grid,.about-grid,.detail-grid,.cert-grid,.contact-grid{grid-template-columns:1fr}.detail-intro{position:static}.stats{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:repeat(2,1fr)}.cta-inner{align-items:flex-start;flex-direction:column}.section{padding:62px 0}}
+@media(max-width:760px){.menu{display:block}.navlinks{display:none;position:absolute;top:78px;left:0;right:0;background:#fff;padding:18px 4%;border-bottom:1px solid var(--line);align-items:flex-start;flex-direction:column;gap:13px}.navlinks.show{display:flex}.nav-item{width:100%;flex-direction:column;align-items:flex-start}.nav-trigger{width:100%;justify-content:space-between;padding:0}.submenu{position:static;width:100%;box-shadow:none;border:0;border-left:2px solid var(--line);border-radius:0;padding:4px 0 4px 12px;margin-top:6px;min-width:0}.hero{padding:65px 0}.hero-grid,.about-grid,.detail-grid,.cert-grid,.contact-grid{grid-template-columns:1fr}.detail-intro{position:static}.stats{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:repeat(2,1fr)}.cta-inner{align-items:flex-start;flex-direction:column}.section{padding:62px 0}}
 @media(max-width:540px){.course-grid,.feature-grid,.steps,.footer-grid,.form-grid,.module-list{grid-template-columns:1fr}.field.full{grid-column:auto}.hero-points{flex-direction:column;gap:8px}.about-art{min-height:315px}.art-card{inset:35px 22px}.topline .container{justify-content:center;text-align:center}.section-head{margin-bottom:30px}}
 </style>
 </head>
@@ -162,7 +169,21 @@ footer a:hover{color:#68e4ed}
   <a class="brand" href="#home"><span class="brand-mark">AT</span><span><span class="c-apple">APPLE</span> <span class="c-tree">TREE</span> <span class="c-infotech">INFOTECH</span><small>CAREER DEVELOPMENT</small></span></a>
   <button class="menu" id="menu" aria-label="Toggle menu" aria-expanded="false">☰</button>
   <nav class="navlinks" id="navlinks">
-   <a href="#home">Home</a><a href="#about">About</a><a href="#courses">Courses</a><a href="#certification">Certification</a><a href="#career">Career</a><a href="#contact">Contact</a>
+   <a href="#home">Home</a><a href="#about">About</a>
+   <div class="nav-item has-sub" id="coursesMenu">
+    <button type="button" class="nav-trigger" id="coursesBtn" aria-haspopup="true" aria-expanded="false">Our Courses ▾</button>
+    <div class="submenu" role="menu">
+     <a href="#courses" role="menuitem">All Courses</a>
+     <a href="#digital-marketing-ai" role="menuitem">Digital Marketing with AI</a>
+     <a href="#python-ai" role="menuitem">Python with Generative AI</a>
+     <a href="#java" role="menuitem">Java Full Stack Developer</a>
+     <a href="#dsai" role="menuitem">Data Science with AI</a>
+     <a href="#datascience" role="menuitem">Data Science</a>
+     <a href="#abap" role="menuitem">SAP ABAP Training</a>
+     <a href="#fico" role="menuitem">SAP FICO Training</a>
+    </div>
+   </div>
+   <a href="#certification">Certification</a><a href="#career">Career</a><a href="#contact">Contact</a>
   </nav>
   <a class="btn btn-primary" href="#contact">Enquire Now ↗</a>
  </div>
@@ -187,7 +208,7 @@ footer a:hover{color:#68e4ed}
  </div>
 </section>
 <section class="section" style="padding-top:30px;padding-bottom:30px"><div class="container stats">
- <div class="stat"><strong>6</strong><span>Specialised Learning Programs</span></div><div class="stat"><strong>Practical</strong><span>Learning Approach</span></div><div class="stat"><strong>Career</strong><span>Development Focus</span></div><div class="stat"><strong>Guided</strong><span>Learning Support</span></div>
+ <div class="stat"><strong>7</strong><span>Specialised Learning Programs</span></div><div class="stat"><strong>Practical</strong><span>Learning Approach</span></div><div class="stat"><strong>Career</strong><span>Development Focus</span></div><div class="stat"><strong>Guided</strong><span>Learning Support</span></div>
 </div></section>
 
 <section class="section soft" id="about"><div class="container about-grid">
@@ -209,6 +230,7 @@ footer a:hover{color:#68e4ed}
   <article class="course-card"><span class="course-icon">📊</span><h3>Data Science</h3><p>Build core skills in data cleaning, statistics, exploration, visualisation and communicating insights.</p><div class="tags"><span>Statistics</span><span>Analytics</span><span>Visualisation</span></div><a href="#datascience">View course details ↓</a></article>
   <article class="course-card"><span class="course-icon">🧩</span><h3>SAP ABAP Training</h3><p>Study ABAP programming concepts used to develop and customise applications in SAP environments.</p><div class="tags"><span>ABAP</span><span>Reports</span><span>Debugging</span></div><a href="#abap">View course details ↓</a></article>
   <article class="course-card"><span class="course-icon">💼</span><h3>SAP FICO Training</h3><p>Understand financial accounting and controlling processes and how they are represented in SAP.</p><div class="tags"><span>FI</span><span>CO</span><span>Finance</span></div><a href="#fico">View course details ↓</a></article>
+  <article class="course-card"><span class="course-icon">📣</span><h3>Digital Marketing with AI</h3><p>Learn SEO, social media, performance ads and content marketing powered by modern AI tools and automation.</p><div class="tags"><span>SEO &amp; Ads</span><span>AI Content</span><span>Analytics</span></div><a href="#digital-marketing-ai">View course details ↓</a></article>
  </div>
 </div></section>
 
@@ -242,7 +264,12 @@ footer a:hover{color:#68e4ed}
  <div class="detail-content"><h3>What will you learn?</h3><p>Understand key finance processes and how they are configured and used within SAP learning scenarios.</p><div class="module-list"><div class="module">SAP and ERP introduction</div><div class="module">Enterprise structure overview</div><div class="module">General Ledger concepts</div><div class="module">Accounts payable basics</div><div class="module">Accounts receivable basics</div><div class="module">Asset accounting overview</div><div class="module">Bank accounting concepts</div><div class="module">Tax and payment processes</div><div class="module">Cost centre accounting</div><div class="module">Internal orders overview</div><div class="module">Profit centre concepts</div><div class="module">Financial reporting basics</div></div><div class="outcome"><b>Practical application</b>Follow sample business transactions and understand their impact on financial records and management reporting.</div></div>
 </div></section>
 
-<section class="section soft" id="certification"><div class="container cert-grid">
+<section class="section soft detail-section" id="digital-marketing-ai"><div class="container detail-grid">
+ <div class="detail-intro"><span class="course-icon">📣</span><span class="kicker">Course 07</span><h2>Digital Marketing with AI</h2><p>Digital Marketing with AI combines core online marketing strategies with generative AI tools. Learn how businesses attract audiences, run campaigns, analyse performance and scale content creation.</p><p><a class="btn btn-primary" href="#contact">Enquire About Digital Marketing + AI →</a></p></div>
+ <div class="detail-content"><h3>What will you learn?</h3><p>Build practical skills across search, social media, paid advertising, analytics and AI-assisted campaign workflows.</p><div class="module-list"><div class="module">Digital marketing fundamentals</div><div class="module">Website &amp; landing page basics</div><div class="module">Search Engine Optimisation (SEO)</div><div class="module">AI-assisted keyword &amp; content strategy</div><div class="module">Social media marketing &amp; reels</div><div class="module">Meta &amp; Google Ads foundations</div><div class="module">Prompt engineering for marketing copy</div><div class="module">AI tools for creatives &amp; visuals</div><div class="module">Email marketing &amp; lead nurturing</div><div class="module">WhatsApp &amp; CRM automation basics</div><div class="module">Google Analytics &amp; campaign tracking</div><div class="module">Live campaign strategy project</div></div><div class="outcome"><b>Practical application</b>Plan a complete digital campaign using AI-assisted copy, audience targeting, SEO checklists and performance metrics reporting.</div></div>
+</div></section>
+
+<section class="section detail-section" id="certification"><div class="container cert-grid">
  <div class="cert-box"><span class="pill">Training & Certification</span><h3>Build knowledge. Prepare with purpose.</h3><p>Apple Tree Infotech can explain the course learning path and help learners understand relevant certification preparation options for their selected technology.</p><p class="cert-note">Please confirm the exact certificate name, issuing authority, exam eligibility, fees and availability before enrolment. A course completion certificate and an official vendor certification are not necessarily the same.</p></div>
  <div class="cert-list">
   <div class="cert-item"><span class="course-icon">📘</span><div><b>Course Completion</b><p>Understand the course requirements and any completion documentation offered by the institute.</p></div></div>
@@ -251,7 +278,7 @@ footer a:hover{color:#68e4ed}
  </div>
 </div></section>
 
-<section class="section" id="career"><div class="container">
+<section class="section soft" id="career"><div class="container">
  <div class="section-head"><span class="kicker">Career Development</span><h2>Support for your next professional step</h2><p>Technical learning is one part of career preparation. Build confidence by practising how to explain your skills and demonstrate your work.</p></div>
  <div class="feature-grid">
   <div class="feature"><div class="emoji">🧭</div><h3>Career Roadmap</h3><p>Discuss your interests and choose a learning path that fits your current level and goals.</p></div>
@@ -284,7 +311,7 @@ footer a:hover{color:#68e4ed}
    <div class="form-grid">
     <div class="field"><label for="name">Full Name *</label><input id="name" required placeholder="Enter your name"></div>
     <div class="field"><label for="mobile">Mobile Number *</label><input id="mobile" required inputmode="tel" pattern="[0-9+ ()-]{8,18}" placeholder="Enter mobile number"></div>
-    <div class="field full"><label for="course">Interested Course *</label><select id="course" required><option value="">Select a course</option><option>Python with Generative AI</option><option>Java Full Stack Developer</option><option>Data Science with AI</option><option>Data Science</option><option>SAP ABAP Training</option><option>SAP FICO Training</option><option>Training & Certification</option><option>Career Development</option><option>Other Enquiry</option></select></div>
+    <div class="field full"><label for="course">Interested Course *</label><select id="course" required><option value="">Select a course</option><option>Digital Marketing with AI</option><option>Python with Generative AI</option><option>Java Full Stack Developer</option><option>Data Science with AI</option><option>Data Science</option><option>SAP ABAP Training</option><option>SAP FICO Training</option><option>Training & Certification</option><option>Career Development</option><option>Other Enquiry</option></select></div>
     <div class="field full"><label for="message">Your Message</label><textarea id="message" placeholder="Write your question about the course..."></textarea></div>
     <div class="field full"><button class="btn btn-primary" type="submit">Send Enquiry on WhatsApp →</button></div>
    </div><p class="form-note">This form does not send data to a website database. It opens WhatsApp; you must press Send there to submit your enquiry.</p>
@@ -296,7 +323,7 @@ footer a:hover{color:#68e4ed}
  <div class="footer-grid">
   <div><a class="brand" href="#home"><span class="brand-mark">AT</span><span><span class="c-apple">APPLE</span> <span class="c-tree">TREE</span> <span class="c-infotech">INFOTECH</span><small>CAREER DEVELOPMENT</small></span></a><p>Professional technology training and career development programs designed to help learners build practical skills.</p></div>
   <div><h4>Quick Links</h4><ul><li><a href="#about">About Us</a></li><li><a href="#courses">All Courses</a></li><li><a href="#certification">Certification</a></li><li><a href="#career">Career Development</a></li><li><a href="#contact">Contact Us</a></li></ul></div>
-  <div><h4>Technology Courses</h4><ul><li><a href="#python-ai">Python with Gen AI</a></li><li><a href="#java">Java Full Stack</a></li><li><a href="#dsai">Data Science with AI</a></li><li><a href="#datascience">Data Science</a></li></ul></div>
+  <div><h4>Technology Courses</h4><ul><li><a href="#digital-marketing-ai">Digital Marketing with AI</a></li><li><a href="#python-ai">Python with Gen AI</a></li><li><a href="#java">Java Full Stack</a></li><li><a href="#dsai">Data Science with AI</a></li><li><a href="#datascience">Data Science</a></li></ul></div>
   <div><h4>SAP & Contact</h4><ul><li><a href="#abap">SAP ABAP</a></li><li><a href="#fico">SAP FICO</a></li><li><a href="tel:+917503962162">+91 75039 62162</a></li><li><a href="https://wa.me/917503962162">WhatsApp Us</a></li></ul></div>
  </div>
  <div class="copyright">© <span id="year"></span> Apple Tree Infotech. All Rights Reserved.</div>
@@ -306,7 +333,11 @@ footer a:hover{color:#68e4ed}
 const menuButton=document.getElementById('menu');
 const nav=document.getElementById('navlinks');
 menuButton.addEventListener('click',()=>{const opened=nav.classList.toggle('show');menuButton.setAttribute('aria-expanded',String(opened));menuButton.textContent=opened?'✕':'☰';});
-nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('show');menuButton.setAttribute('aria-expanded','false');menuButton.textContent='☰';}));
+const coursesMenu=document.getElementById('coursesMenu');
+const coursesBtn=document.getElementById('coursesBtn');
+coursesBtn.addEventListener('click',e=>{e.stopPropagation();const opened=coursesMenu.classList.toggle('open');coursesBtn.setAttribute('aria-expanded',String(opened));});
+document.addEventListener('click',e=>{if(!coursesMenu.contains(e.target)){coursesMenu.classList.remove('open');coursesBtn.setAttribute('aria-expanded','false');}});
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('show');menuButton.setAttribute('aria-expanded','false');menuButton.textContent='☰';coursesMenu.classList.remove('open');coursesBtn.setAttribute('aria-expanded','false');}));
 document.getElementById('year').textContent=new Date().getFullYear();
 document.getElementById('enquiryForm').addEventListener('submit',function(e){
  e.preventDefault();if(!this.reportValidity())return;
