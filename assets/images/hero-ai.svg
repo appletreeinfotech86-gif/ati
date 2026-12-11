@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 460" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="640" y2="460" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0b1230"/>
+      <stop offset="55%" stop-color="#171b4d"/>
+      <stop offset="100%" stop-color="#2a1759"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="120" y1="80" x2="520" y2="380" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="50%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#a855f7"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="460" rx="28" fill="url(#bg)"/>
+  <circle cx="320" cy="230" r="190" fill="url(#glow)"/>
+  <g opacity="0.18" stroke="#94a3b8" stroke-width="1">
+    <path d="M40 90H600M40 160H600M40 230H600M40 300H600M40 370H600"/>
+    <path d="M120 30V430M220 30V430M320 30V430M420 30V430M520 30V430"/>
+  </g>
+  <g stroke="url(#accent)" stroke-width="2.5" opacity="0.85">
+    <line x1="140" y1="140" x2="320" y2="230"/>
+    <line x1="140" y1="230" x2="320" y2="230"/>
+    <line x1="140" y1="320" x2="320" y2="230"/>
+    <line x1="320" y1="230" x2="500" y2="140"/>
+    <line x1="320" y1="230" x2="500" y2="230"/>
+    <line x1="320" y1="230" x2="500" y2="320"/>
+    <line x1="230" y1="100" x2="320" y2="230"/>
+    <line x1="410" y1="360" x2="320" y2="230"/>
+  </g>
+  <rect x="236" y="166" width="168" height="128" rx="22" fill="#0f172a" fill-opacity="0.85" stroke="url(#accent)" stroke-width="2.5"/>
+  <circle cx="320" cy="216" r="24" fill="url(#accent)" fill-opacity="0.22" stroke="#22d3ee" stroke-width="2"/>
+  <path d="M312 216l6 6 12-14" stroke="#67e8f9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="268" y="254" width="104" height="10" rx="5" fill="#e2e8f0" fill-opacity="0.85"/>
+  <rect x="286" y="272" width="68" height="7" rx="3.5" fill="#94a3b8" fill-opacity="0.7"/>
+  <g fill="#0f172a" stroke="#22d3ee" stroke-width="2">
+    <circle cx="140" cy="140" r="18"/><circle cx="140" cy="230" r="18"/><circle cx="140" cy="320" r="18"/>
+    <circle cx="500" cy="140" r="18" stroke="#a855f7"/><circle cx="500" cy="230" r="18" stroke="#a855f7"/><circle cx="500" cy="320" r="18" stroke="#a855f7"/>
+    <circle cx="230" cy="100" r="13"/><circle cx="410" cy="360" r="13" stroke="#a855f7"/>
+  </g>
+  <text x="140" y="144" text-anchor="middle" fill="#67e8f9" font-family="sans-serif" font-size="11" font-weight="700">PY</text>
+  <text x="140" y="234" text-anchor="middle" fill="#67e8f9" font-family="sans-serif" font-size="11" font-weight="700">ML</text>
+  <text x="140" y="324" text-anchor="middle" fill="#67e8f9" font-family="sans-serif" font-size="10" font-weight="700">LLM</text>
+  <text x="500" y="144" text-anchor="middle" fill="#e9d5ff" font-family="sans-serif" font-size="10" font-weight="700">API</text>
+  <text x="500" y="234" text-anchor="middle" fill="#e9d5ff" font-family="sans-serif" font-size="10" font-weight="700">GPT</text>
+  <text x="500" y="324" text-anchor="middle" fill="#e9d5ff" font-family="sans-serif" font-size="10" font-weight="700">APP</text>
+</svg>
