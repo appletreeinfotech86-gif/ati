@@ -469,6 +469,53 @@ h1, h2, h3, h4 {
   font-size: 15px;
 }
 
+.genai-banner {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(34, 211, 238, 0.3);
+  margin-bottom: 30px;
+  min-height: 240px;
+  display: flex;
+  align-items: center;
+  background: #0b1230;
+  box-shadow: 0 20px 48px rgba(3, 7, 24, 0.55);
+}
+
+.genai-banner-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+}
+
+.genai-banner-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(95deg, rgba(6, 10, 27, 0.94) 0%, rgba(11, 18, 48, 0.82) 48%, rgba(11, 18, 48, 0.18) 100%);
+}
+
+.genai-banner-body {
+  position: relative;
+  z-index: 1;
+  padding: 30px 34px;
+  max-width: 560px;
+}
+
+.genai-banner-body h3 {
+  font-size: clamp(21px, 2.6vw, 28px);
+  color: #fff;
+  margin: 10px 0 8px;
+}
+
+.genai-banner-body p {
+  font-size: 13.5px;
+  color: #cbd5e1;
+  margin-bottom: 16px;
+}
+
 /* Glassmorphism Cards */
 .glass-card {
   background: var(--bg-card);
@@ -1085,6 +1132,12 @@ footer a:hover {
   .topline .container {
     justify-content: center;
     text-align: center;
+  }
+  .genai-banner-scrim {
+    background: linear-gradient(180deg, rgba(6, 10, 27, 0.9) 0%, rgba(11, 18, 48, 0.85) 100%);
+  }
+  .genai-banner-body {
+    padding: 24px;
   }
 }
 
