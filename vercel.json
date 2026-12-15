@@ -1,3 +1,9 @@
 {
-  "cleanUrls": true
+  "cleanUrls": true,
+  "rewrites": [
+    {
+      "source": "/python-data-analytics-ai-course-ghaziabad.html",
+      "destination": "/python-data-analytics-ai-course-ghaziabad/index.html"
+    }
+  ]
 }

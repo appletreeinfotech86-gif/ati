@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="atiGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="55%" stop-color="#7c3aed"/>
+      <stop offset="100%" stop-color="#06b6d4"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#atiGrad)"/>
+  <path d="M16 44L26 20h5l10 24h-5.2l-2.1-5.4H23.3L21.2 44H16zm8.8-9.6h7.4L28.5 24.8l-3.7 9.6z" fill="#fff"/>
+  <path d="M39 24.5h13v4.4h-4.3V44h-4.4V28.9H39v-4.4z" fill="#a5f3fc"/>
+</svg>
